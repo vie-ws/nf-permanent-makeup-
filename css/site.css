@@ -435,6 +435,13 @@
     footer .wrap{gap:36px;}
   }
 
+  /* Large phones and small tablets: short logo, so the header stays on one line */
+  @media(max-width:660px){
+    .logo{white-space:nowrap;flex-shrink:0;}
+    .logo .ua,.logo .cz{display:none;}
+    .nav-right{flex-shrink:0;}
+    header.site-nav .btn-gold{white-space:nowrap;}
+  }
   @media(max-width:480px){
     .wrap{padding:0 20px;}
     .section{padding:52px 0;}
