@@ -25,3 +25,9 @@ a.logo{display:block;}
 .service-detail .price-toggle{justify-content:flex-start;margin:10px 0 14px;}
 .service-detail .price-row{padding:12px 0;}
 .service-detail .services-footnote{text-align:left;}
+
+/* Hidden form field that only bots fill in */
+.f-extra{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;}
+
+/* Copyright line at the very bottom */
+.foot-rights{text-align:center;margin-top:8px;font-size:12px;letter-spacing:0.02em;color:var(--cream-dim);opacity:0.6;}

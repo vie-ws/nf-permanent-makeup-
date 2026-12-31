@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://permanent-makeup-by-nata.netlify.app/sitemap.xml
+Sitemap: https://nf-permanent-makeup.netlify.app/sitemap.xml

@@ -2,11 +2,9 @@
   publish = "."
   functions = "netlify/functions"
 
-[[redirects]]
-  from = "/api/booking"
-  to = "/.netlify/functions/booking"
-  status = 200
-  force = true
+# /api/booking is declared inside netlify/functions/booking.mjs.
+# Security headers are in _headers, blocked service files are in _redirects.
+# Never put tokens or passwords in this file: use Netlify environment variables.
 
 # Long-lived cache for immutable static assets (images, video, webp, fonts)
 [[headers]]

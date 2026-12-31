@@ -182,8 +182,8 @@ function showMoreCerts(){
     var t = e.target.closest ? e.target : null; if(!t) return;
     var f = t.closest('.gallery-filter button');
     if(f){
-      var m = /filterGallery\('(\w+)'/.exec(f.getAttribute('onclick') || '');
-      if(m && m[1] !== 'all') load('more-' + m[1]);
+      var cat = f.getAttribute('data-arg');
+      if(cat && cat !== 'all') load('more-' + cat);
     }
     if(t.closest('#cert-more-wrap')){ load('more-certs'); }
   });
@@ -207,6 +207,33 @@ function showMoreCerts(){
   }
 })();
 
+/* A phone number needs at least 7 digits; the server checks the same */
+function phoneOk(v){ var n = v.replace(/\D/g, '').length; return n >= 7 && n <= 20; }
+
+/* One-time form pass from the server. Bots that post straight to the address do not have it */
+var formPass = null;
+function getFormPass(){
+  if(formPass && Date.now() - formPass.at < 3600000) return formPass.ready;
+  var pass = { at: Date.now() };
+  pass.ready = fetch('/api/booking', { cache: 'no-store' })
+    .then(function(res){ return res.json(); })
+    .then(function(d){
+      if(!d || !d.token) throw new Error('no pass');
+      pass.at = Date.now();
+      return d.token;
+    });
+  pass.ready.catch(function(){ if(formPass === pass) formPass = null; });
+  formPass = pass;
+  return pass.ready;
+}
+function takeFormPass(){
+  return getFormPass().then(function(token){
+    var wait = formPass ? 2300 - (Date.now() - formPass.at) : 0;
+    formPass = null;
+    return wait > 0 ? new Promise(function(done){ setTimeout(function(){ done(token); }, wait); }) : token;
+  });
+}
+
 function submitBooking(e){
   e.preventDefault();
   var ok = true;
@@ -217,15 +244,17 @@ function submitBooking(e){
   var date = document.getElementById('f-date');
   var errEl = document.getElementById('form-err');
   document.getElementById('err-name').classList.toggle('show', !name.value.trim());
-  document.getElementById('err-phone').classList.toggle('show', !phone.value.trim());
+  document.getElementById('err-phone').classList.toggle('show', !phoneOk(phone.value));
   document.getElementById('err-service').classList.toggle('show', !service.value);
-  if(!name.value.trim() || !phone.value.trim() || !service.value){ ok = false; }
+  if(!name.value.trim() || !phoneOk(phone.value) || !service.value){ ok = false; }
   if(ok){
     if(errEl){ errEl.classList.remove('show'); }
     var submitBtn = document.querySelector('#booking-form button[type="submit"]');
     if(submitBtn){ submitBtn.disabled = true; }
     var lang = document.body.classList.contains('lang-cz') ? 'cz' : 'ua';
-    fetch('/api/booking', {
+    document.getElementById('form-ok').classList.remove('show');
+    var extra = document.getElementById('f-extra');
+    takeFormPass().then(function(token){ return fetch('/api/booking', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -234,9 +263,11 @@ function submitBooking(e){
         service: service.options[service.selectedIndex] ? service.options[service.selectedIndex].text : service.value,
         location: location && location.options[location.selectedIndex] ? location.options[location.selectedIndex].text : '',
         date: date ? date.value.trim() : '',
-        lang: lang
+        lang: lang,
+        extra: extra ? extra.value : '',
+        token: token
       })
-    }).then(function(res){ return res.json(); }).then(function(data){
+    }); }).then(function(res){ return res.json(); }).then(function(data){
       if(submitBtn){ submitBtn.disabled = false; }
       if(data && data.ok){
         document.getElementById('form-ok').classList.add('show');
@@ -252,3 +283,24 @@ function submitBooking(e){
   }
   return false;
 }
+
+/* Buttons and the form are connected here, because the security policy blocks code inside HTML attributes */
+(function(){
+  var actions = {
+    toggleMenu: toggleMenu,
+    closeMenu: closeMenu,
+    showMoreCerts: showMoreCerts,
+    setLang: setLang,
+    setPriceCountry: setPriceCountry,
+    filterGallery: filterGallery,
+    toggleFaq: function(arg, el){ toggleFaq(el); },
+    scrollTo: function(id){ document.getElementById(id).scrollIntoView(); }
+  };
+  document.querySelectorAll('[data-action]').forEach(function(el){
+    var run = actions[el.getAttribute('data-action')];
+    if(run) el.addEventListener('click', function(){ run(el.getAttribute('data-arg'), el); });
+  });
+  var form = document.getElementById('booking-form');
+  form.addEventListener('submit', submitBooking);
+  form.addEventListener('focusin', function(){ getFormPass().catch(function(){}); }, {once:true});
+})();
