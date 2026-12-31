@@ -1271,6 +1271,12 @@ function showMoreCerts(){
     loaded[name] = 1;
     var sc = document.createElement('script');
     sc.src = 'media/m-' + name + '.js'; sc.async = true;
+    /* if the files were uploaded without the media folder, take them from the site root */
+    sc.onerror = function(){
+      var alt = document.createElement('script');
+      alt.src = 'm-' + name + '.js'; alt.async = true;
+      document.head.appendChild(alt);
+    };
     document.head.appendChild(sc);
   }
   var secs = document.querySelectorAll('section[id]');
