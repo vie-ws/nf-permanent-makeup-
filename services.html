@@ -35,6 +35,7 @@
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/service-modal.css">
 </head>
 <body>
 <script src="js/lang.js"></script>
@@ -72,7 +73,7 @@
     </div>
     <div class="services-grid">
       <div class="service-card reveal">
-        <div class="service-photo"><img loading="lazy" src="images/service-02.webp" alt="Перманентний макіяж брів, приклад роботи" width="700" height="874" decoding="async"></div>
+        <div class="service-photo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-k="i2" alt="Перманентний макіяж брів, приклад роботи" width="700" height="874" decoding="async"></div>
         <div class="service-body">
         <div class="service-num">01</div>
         <h3><span class="ua">Брови</span><span class="cz">Obočí</span></h3>
@@ -86,7 +87,7 @@
         </div>
       </div>
       <div class="service-card reveal">
-        <div class="service-photo"><img loading="lazy" src="images/service-03.webp" alt="Перманентний макіяж губ, приклад роботи" width="700" height="933" decoding="async"></div>
+        <div class="service-photo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-k="i3" alt="Перманентний макіяж губ, приклад роботи" width="700" height="933" decoding="async"></div>
         <div class="service-body">
         <div class="service-num">02</div>
         <h3><span class="ua">Губи</span><span class="cz">Rty</span></h3>
@@ -99,7 +100,7 @@
         </div>
       </div>
       <div class="service-card reveal">
-        <div class="service-photo"><img loading="lazy" src="images/service-04.webp" alt="Перманентний макіяж очей, стрілка, приклад роботи" width="700" height="933" decoding="async"></div>
+        <div class="service-photo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-k="i4" alt="Перманентний макіяж очей, стрілка, приклад роботи" width="700" height="933" decoding="async"></div>
         <div class="service-body">
         <div class="service-num">03</div>
         <h3><span class="ua">Очі</span><span class="cz">Oči</span></h3>
@@ -112,7 +113,7 @@
         </div>
       </div>
       <div class="service-card reveal">
-        <div class="service-photo"><img loading="lazy" src="images/service-05.webp" alt="Міні-тату, приклад роботи" width="700" height="1519" decoding="async"></div>
+        <div class="service-photo"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-k="i5" alt="Міні-тату, приклад роботи" width="700" height="1519" decoding="async"></div>
         <div class="service-body">
         <div class="service-num">04</div>
         <h3><span class="ua">Тату</span><span class="cz">Tetování</span></h3>
@@ -132,20 +133,20 @@
         <button type="button" class="price-tab" data-action="setPriceCountry" data-arg="cz">🇨🇿 CZ · CZK</button>
       </div>
       <div class="price-rows" data-country="ua">
-        <div class="price-row"><span class="ua">Перманент брів</span><span class="cz">Permanentní obočí</span><b>3000 грн</b></div>
-        <div class="price-row"><span class="ua">Перманент губ</span><span class="cz">Permanentní rty</span><b>3200 грн</b></div>
-        <div class="price-row"><span class="ua">Міжвійка</span><span class="cz">Mezivýplň</span><b>2500 грн</b></div>
-        <div class="price-row"><span class="ua">Стрілочка</span><span class="cz">Klasická linka</span><b>2800 грн</b></div>
-        <div class="price-row"><span class="ua">Перекриття</span><span class="cz">Překrytí</span><b>3500 грн</b></div>
-        <div class="price-row"><span class="ua">Корекція (до 2 місяців)</span><span class="cz">Korekce (do 2 měsíců)</span><b>1700 грн</b></div>
+        <div class="price-row" data-service-price="brows"><span class="ua">Перманент брів</span><span class="cz">Permanentní obočí</span><b>3000 грн</b></div>
+        <div class="price-row" data-service-price="lips"><span class="ua">Перманент губ</span><span class="cz">Permanentní rty</span><b>3200 грн</b></div>
+        <div class="price-row" data-service-price="eyes"><span class="ua">Міжвійка</span><span class="cz">Mezivýplň</span><b>2500 грн</b></div>
+        <div class="price-row" data-service-price="eyes"><span class="ua">Стрілочка</span><span class="cz">Klasická linka</span><b>2800 грн</b></div>
+        <div class="price-row" data-service-price="brows"><span class="ua">Перекриття</span><span class="cz">Překrytí</span><b>3500 грн</b></div>
+        <div class="price-row" data-service-price="brows lips eyes"><span class="ua">Корекція (до 2 місяців)</span><span class="cz">Korekce (do 2 měsíců)</span><b>1700 грн</b></div>
       </div>
       <div class="price-rows" data-country="cz">
-        <div class="price-row"><span class="ua">Перманент брів</span><span class="cz">Permanentní obočí</span><b>2800 CZK</b></div>
-        <div class="price-row"><span class="ua">Перекриття / оновлення брів</span><span class="cz">Překrytí obočí nebo obnova</span><b>3000 CZK</b></div>
-        <div class="price-row"><span class="ua">Перманент губ</span><span class="cz">Permanentní rty</span><b>3000 CZK</b></div>
-        <div class="price-row"><span class="ua">Стрілочка</span><span class="cz">Klasická linka</span><b>2500 CZK</b></div>
-        <div class="price-row"><span class="ua">Міжвійкове заповнення (interlash)</span><span class="cz">Mezivýplň (interlash)</span><b>2200 CZK</b></div>
-        <div class="price-row"><span class="ua">Корекція, фарбування, формування брів</span><span class="cz">Korekce, barvení, tvarování obočí</span><b>400 CZK</b></div>
+        <div class="price-row" data-service-price="brows"><span class="ua">Перманент брів</span><span class="cz">Permanentní obočí</span><b>2800 CZK</b></div>
+        <div class="price-row" data-service-price="brows"><span class="ua">Перекриття / оновлення брів</span><span class="cz">Překrytí obočí nebo obnova</span><b>3000 CZK</b></div>
+        <div class="price-row" data-service-price="lips"><span class="ua">Перманент губ</span><span class="cz">Permanentní rty</span><b>3000 CZK</b></div>
+        <div class="price-row" data-service-price="eyes"><span class="ua">Стрілочка</span><span class="cz">Klasická linka</span><b>2500 CZK</b></div>
+        <div class="price-row" data-service-price="eyes"><span class="ua">Міжвійкове заповнення (interlash)</span><span class="cz">Mezivýplň (interlash)</span><b>2200 CZK</b></div>
+        <div class="price-row" data-service-price="brows"><span class="ua">Корекція, фарбування, формування брів</span><span class="cz">Korekce, barvení, tvarování obočí</span><b>400 CZK</b></div>
       </div>
       <p class="services-footnote">
         <span class="ua">Перед процедурою обов'язкова консультація майстра.</span>
@@ -209,7 +210,7 @@
     <h2 class="contact-heading"><span class="ua">Забронюй процедуру</span><span class="cz">Zarezervuj si proceduru</span></h2>
     <div class="contact-grid">
       <div class="contact-photo">
-        <div class="contact-frame"><img loading="lazy" src="images/contact-78.webp" class="contact-media" alt="Кабінет процедур NF Permanent Makeup by Nata, крісло та обладнання для перманентного макіяжу" width="700" height="933" decoding="async"></div>
+        <div class="contact-frame"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-k="i78" class="contact-media" alt="Кабінет процедур NF Permanent Makeup by Nata, крісло та обладнання для перманентного макіяжу" width="700" height="933" decoding="async"></div>
         <p class="contact-media-caption"><span class="ua">Кабінет, де проходить процедура</span><span class="cz">Prostor, kde procedura probíhá</span></p>
       </div>
       <div class="contact-formcol">
@@ -295,6 +296,7 @@
 
 <script src="js/site.js"></script>
 <script src="js/pages.js"></script>
+<script src="js/service-modal.js"></script>
 
 </body>
 </html>
