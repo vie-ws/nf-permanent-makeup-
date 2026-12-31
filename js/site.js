@@ -148,9 +148,48 @@ function showMoreCerts(){
   });
 })();
 
-/* Photos are ordinary files in images/ with loading="lazy", so no loader is needed for them */
+/* Lazy media loader: the page stays light, photos arrive as the visitor scrolls */
 (function(){
   var M = window.__M = window.__M || {};
+  var CH = {'about':1,'contact':1,'more-brows':1,'more-certs':1,'more-eyes':1,'more-lips':1,'more-tattoo':1,'portfolio':1,'services':1,'team':1,'testimonials':1,'video':1};
+  var loaded = {};
+  function apply(){
+    document.querySelectorAll('img[data-k]').forEach(function(img){
+      var d = M[img.getAttribute('data-k')];
+      if(d){ img.src = d; img.removeAttribute('data-k'); }
+    });
+  }
+  window.__applyMedia = apply;
+  function load(name){
+    if(!CH[name] || loaded[name]) return;
+    /* photos are normal files in images/; the bundles are needed only by pages that still have data-k */
+    if(name !== 'video' && !document.querySelector('img[data-k]')) return;
+    loaded[name] = 1;
+    var sc = document.createElement('script');
+    sc.src = 'media/m-' + name + '.js'; sc.async = true;
+    document.head.appendChild(sc);
+  }
+  var secs = document.querySelectorAll('section[id]');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ io.unobserve(e.target); load(e.target.id); } });
+    }, {rootMargin:'700px 0px'});
+    secs.forEach(function(sc){ io.observe(sc); });
+  } else {
+    window.addEventListener('load', function(){ Object.keys(CH).forEach(function(n){ if(n !== 'video') load(n); }); });
+  }
+  window.addEventListener('load', function(){ setTimeout(function(){ load('about'); }, 800); });
+  /* extra portfolio photos load only when a filter or "show more" is used */
+  document.addEventListener('click', function(e){
+    var t = e.target.closest ? e.target : null; if(!t) return;
+    var f = t.closest('.gallery-filter button');
+    if(f){
+      var cat = f.getAttribute('data-arg');
+      if(cat && cat !== 'all') load('more-' + cat);
+    }
+    if(t.closest('#cert-more-wrap')){ load('more-certs'); }
+  });
+
   /* Hero video: the file video/hero-bg.mp4 is used; if it is missing, an embedded copy loads instead */
   var v = document.querySelector('.hero-bg-video');
   if(v){
@@ -164,11 +203,7 @@ function showMoreCerts(){
         var p = v.play(); if(p && p.catch) p.catch(function(){});
       }catch(e){}
     };
-    if(srcEl) srcEl.addEventListener('error', function(){
-      var sc = document.createElement('script');
-      sc.src = 'media/m-video.js'; sc.async = true;
-      document.head.appendChild(sc);
-    });
+    if(srcEl) srcEl.addEventListener('error', function(){ load('video'); });
     function kick(){ if(v.paused){ var q = v.play(); if(q && q.catch) q.catch(function(){}); } }
     ['touchstart','click','scroll','keydown'].forEach(function(ev){ window.addEventListener(ev, kick, {once:true, passive:true}); });
   }
@@ -251,6 +286,29 @@ function submitBooking(e){
   return false;
 }
 
+/* Photos that load on the way change the page height, so the position is corrected once the scroll stops.
+   Any scroll, touch or key press by the visitor cancels the correction */
+function keepOnSection(id){
+  var target = document.getElementById(id), last = null, tries = 0;
+  var events = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+  function stop(){
+    clearInterval(timer);
+    events.forEach(function(n){ window.removeEventListener(n, stop); });
+  }
+  var timer = setInterval(function(){
+    var top = Math.round(target.getBoundingClientRect().top);
+    if(top !== last){ last = top; return; }
+    if(Math.abs(top) < 60 || ++tries > 2){ stop(); return; }
+    last = null;
+    target.scrollIntoView();
+  }, 150);
+  events.forEach(function(n){ window.addEventListener(n, stop, { passive: true }); });
+}
+function scrollToSection(id){
+  keepOnSection(id);
+  document.getElementById(id).scrollIntoView();
+}
+
 /* Buttons and the form are connected here, because the security policy blocks code inside HTML attributes */
 (function(){
   var actions = {
@@ -261,11 +319,18 @@ function submitBooking(e){
     setPriceCountry: setPriceCountry,
     filterGallery: filterGallery,
     toggleFaq: function(arg, el){ toggleFaq(el); },
-    scrollTo: function(id){ document.getElementById(id).scrollIntoView(); }
+    scrollTo: scrollToSection
   };
   document.querySelectorAll('[data-action]').forEach(function(el){
     var run = actions[el.getAttribute('data-action')];
     if(run) el.addEventListener('click', function(){ run(el.getAttribute('data-arg'), el); });
+  });
+  /* links to sections of the same page: the browser scrolls as before, only the final position is corrected */
+  document.querySelectorAll('#nav-links a[href^="#"], footer a[href^="#"]').forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    if(document.getElementById(id)) a.addEventListener('click', function(e){
+      if(!e.ctrlKey && !e.metaKey && !e.shiftKey) keepOnSection(id);
+    });
   });
   var form = document.getElementById('booking-form');
   form.addEventListener('submit', submitBooking);

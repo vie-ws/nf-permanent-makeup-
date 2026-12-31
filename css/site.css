@@ -465,6 +465,13 @@
     .price-toggle button{padding:11px 20px;min-height:40px;}
     .foot-col a{padding:4px 0;}
   }
+  @media(max-width:374px){
+    .nav-right{gap:6px;}
+    .lang-switch{gap:4px;}
+    .lang-switch button{padding:7px 7px;}
+    header.site-nav .btn-gold{padding:9px 9px;letter-spacing:0.03em;}
+    .menu-toggle{margin-left:0;padding:8px 9px;}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     .js .reveal{opacity:1 !important;transform:none !important;transition:none !important;}

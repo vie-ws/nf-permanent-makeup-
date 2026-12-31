@@ -7,3 +7,5 @@
 /.env.*          /404.html  404!
 /.git/*          /404.html  404!
 /package.json    /404.html  404!
+# 404.html uses GitHub Pages addresses (/nf-permanent-makeup-/...); on Netlify they lead to the site root
+/nf-permanent-makeup-/*  /:splat  301
