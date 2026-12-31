@@ -1,0 +1,9 @@
+# Service files are never shown to visitors
+/netlify/*       /404.html  404!
+/netlify.toml    /404.html  404!
+/_headers        /404.html  404!
+/_redirects      /404.html  404!
+/.env            /404.html  404!
+/.env.*          /404.html  404!
+/.git/*          /404.html  404!
+/package.json    /404.html  404!
